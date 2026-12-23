@@ -1,0 +1,21 @@
+/* Resizable and stacked layouts */
+.lock-toggle { margin-left: auto; white-space: nowrap; }
+.layout-toggle { white-space: nowrap; }
+.player-column { display: flex; flex-direction: column; gap: 10px; }
+/* Locked: the mouse passes straight through the video */
+.player-column.locked iframe { pointer-events: none; }
+.workspace.split { grid-template-columns: minmax(0, var(--video)) 14px minmax(0, var(--notes)); gap: 4px; }
+.divider { align-self: stretch; cursor: col-resize; touch-action: none; position: relative; }
+.divider::after { content: ''; position: absolute; top: 0; bottom: 0; left: 6px; width: 2px; border-radius: 2px; background: #26262b; }
+.divider:hover::after, .divider:focus-visible::after, .dragging .divider::after { background: #3b82f6; }
+.dragging { user-select: none; cursor: col-resize; }
+.dragging iframe { pointer-events: none; }
+
+.workspace.below { grid-template-columns: minmax(0, 960px); justify-content: center; }
+.below .divider { display: none; }
+.below .notes { position: static; height: 420px; min-height: 220px; resize: vertical; overflow: hidden; }
+
+@media (max-width: 760px) {
+  .workspace.split, .workspace.below { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .divider, .layout-toggle { display: none; }
+}
